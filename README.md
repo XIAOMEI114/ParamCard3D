@@ -135,13 +135,13 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 | `installer/ParamCard3D.iss`、`installer/安装说明.txt` | Inno Setup 7 安装脚本 + 向导前说明页：安装 `dist/ParamCard3D/*` 到 `{autopf}\ParamCard3D`（当前用户默认 `%LOCALAPPDATA%\Programs\ParamCard3D`，无需管理员；也可自定义安装目录，例如装到项目根目录与源码合并），并把 `ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\`；建开始菜单/桌面快捷方式与卸载项；简体中文向导 |
 | `build_win.py` | PyInstaller 打包脚本（onedir / windowed / 图标 / 版本信息，不含 `scripts/` 的 DWG 解析依赖）→ `dist/ParamCard3D/ParamCard3D.exe` + `dist/ParamCard3D_1.0.0_win64.zip` |
 | `build_tools/make_icon.py`、`assets/` | 用 Pillow 生成 `assets/app.ico`（等轴测立方体图标）与版本资源 `assets/version_info.txt` |
-| `dist/` | 打包产物：`ParamCard3D/`（27 MB，含 `_internal/` 与 `使用说明.txt`）、`ParamCard3D_1.0.0_win64.zip`（11.6 MB，绿色版）、**`ParamCard3D_1.0.0_setup.exe`（11.1 MB，安装包，含 AI 规范包）**、`ParamCard_AI_Kit.zip`（约 307 KB，AI 规范包） |
+| `dist/` | 打包产物（构建后生成，不随仓库提交）：`ParamCard3D/`（约 24 MB，含 `_internal/` 与 `使用说明.txt`）、`ParamCard3D_1.0.0_win64.zip`（约 9.5 MB，绿色版）、**`ParamCard3D_1.0.0_setup.exe`（约 9.1 MB，安装包，含 AI 规范包）**、`ParamCard_AI_Kit.zip`（约 307 KB，AI 规范包） |
 | `web/` | 前端（index.html / style.css / app.js + vendor Three.js） |
 | `scripts/rebuild_stair.py` | 按 ST-1-004-17 重建 `WBFRAME` 楼梯几何（幂等，可重复运行）：删除/重生成 `FR_STAIR`、`FR_STAIR_TL1`、`FR_STAIR_TL2`、`FR_STAIR_TZ1` 四个部件的网格与卡片条目 |
 | `scripts/tag_members.py` | 按材料表/构件表给 `WBFRAME` 每根梁柱回填 `code`/`sec`/`hsec` 与卡片 `by_code` 映射（幂等，可重复运行） |
 | `scripts/build_eq_supports.py` | 按设备位号生成 25 个 `EQ_SPT_*` 设备支撑部件（槽钢环 / 垫块，幂等，可重复运行） |
 | `scripts/build_equipments.py` | 按设备位号建设备本体 `EQ_*`（`kind=EQUIPMENT`，四层 25 台；立式 = 裙座+双封头+筒体，卧式 = 横筒+两端封头+鞍座，泵 = 泵壳+护罩+电机，T-1601A/B = 底座+箱体，幂等） |
-| `data/out/` | 导出的 `.txt` 与同名 `_report.md`：`PDMS_Models_coarse.txt/.md`、`PDMS_Models_fine.txt/.md`（当前 3 张卡全选：粗模 11246 行 / 176709 字节 / 1959 元素，精模 13840 行 / 216448 字节 / 2348 元素，回读均 0 问题）；`snapshots/<卡片分组>/`：`iso.png` / `front.png` / `side.png` / `top.png` 四视图验收截图（界面「验收图」生成；当前全选 3 张：`BHCD-600T+WBFRAME+YQW-3500Q/`）；`WBFRAME_Stair.txt` 楼梯版；`WBFRAME_EqSupports.txt` 仅支撑版；`WBFRAME_WithEquipment.txt` 含支撑 + 四层全部设备本体的最新 WBFRAME 精模，供 PDMS 实测 |
+| `data/out/` | 导出目录（**仓库与首次安装均为空**，仅留 `.gitkeep`；点击导出或「验收图」后才生成）：导出产生 `<名称>.txt` 与同名 `_report.md` 工程报告，验收图存 `snapshots/<卡片分组>/`（`iso.png` / `front.png` / `side.png` / `top.png`） |
 
 ## 卡片要点（equipment-card/v1）
 
@@ -327,12 +327,12 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 
 **为什么不用内嵌 WebView2（pywebview）**：先按 pywebview 6.2.1 + 系统 WebView2 Runtime 实测过，窗口窗框正常但内容全白、`shown` 事件不触发、`evaluate_js` 报 `Main window failed to start`、DevTools 端口无响应（实测环境 Win11 + WebView2 159）；排查成本高且换机器结果不确定，因此弃用该依赖，改用系统 Edge 的 `--app` 应用窗口（同样无地址栏，且所有 Win10/11 都有 Edge）。以后若要再试 WebView2，可在 `desktop.py` 里加回可选分支，不影响现有链路。
 
-**构建**：在项目根目录执行 `python build_win.py`（需 `pip install pyinstaller pillow`，图标缺失时自动生成；约 20 s）会先自动跑 `pack_ai_kit.py` 再把 `ParamCard_AI_Kit.zip` 以 `AI_Kit/ParamCard_AI_Kit.zip` 打进 `_internal`，**样例从 `data/cards`、`data/detail`、`data/out` 打进包内 `cards/ detail/ out/`**，产出 `dist/ParamCard3D/`（PyInstaller onedir + windowed + 图标 + 版本信息，无 UPX）+ `dist/ParamCard3D_1.0.0_win64.zip`（含 `使用说明.txt`，绿色便携版）。包内只有 `desktop.py / server.py / core/ / web/ / cards/ / detail/ / out/ / AI_Kit/`；`scripts/` 里依赖 `aspose.cad`、`ezdxf`、`PIL` 的 DWG 解析脚本与 `backup/`、`schema/` 都不进包。已用全新数据目录验证 exe：种子复制、token 注入与未授权 403、窗口渲染、8765 被占自动换端口（13515）、第二实例置前、关窗退出并清理 `instance.json`。
+**构建**：在项目根目录执行 `python build_win.py`（需 `pip install pyinstaller pillow`，图标缺失时自动生成；约 20 s）会先自动跑 `pack_ai_kit.py` 再把 `ParamCard_AI_Kit.zip` 以 `AI_Kit/ParamCard_AI_Kit.zip` 打进 `_internal`，**样例只从 `data/cards`、`data/detail` 打进包内 `cards/`、`detail/`**（`data/out` 是纯输出目录，不打包、不补种），产出 `dist/ParamCard3D/`（PyInstaller onedir + windowed + 图标 + 版本信息，无 UPX）+ `dist/ParamCard3D_1.0.0_win64.zip`（含 `使用说明.txt`，绿色便携版）。包内只有 `desktop.py / server.py / core/ / web/ / cards/ / detail/ / AI_Kit/`；`scripts/` 里依赖 `aspose.cad`、`ezdxf`、`PIL` 的 DWG 解析脚本与 `backup/`、`schema/` 都不进包。已用全新数据目录验证 exe：种子复制（`cards/`、`detail/`，`out/` 仅建空目录）、token 注入与未授权 403、窗口渲染、8765 被占自动换端口（13515）、第二实例置前、关窗退出并清理 `instance.json`。
 
-**安装包（Setup，`dist/ParamCard3D_1.0.0_setup.exe`，11.1 MB）**
+**安装包（Setup，`dist/ParamCard3D_1.0.0_setup.exe`，约 9.1 MB）**
 - 制作：Inno Setup 7.1.1（`winget install JRSoftware.InnoSetup.7`，装在 `%LOCALAPPDATA%\Programs\Inno Setup 7`）→ `cd installer && "%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe" ParamCard3D.iss`；脚本 `installer/ParamCard3D.iss`，向导前说明页 `installer/安装说明.txt`（UTF-8 with BOM），简体中文官方语言文件 `compiler:Languages\ChineseSimplified.isl`，`lzma2/max` 固实压缩。
 - 行为：当前用户安装（`PrivilegesRequired=lowest`，不弹 UAC），默认目录 `%LOCALAPPDATA%\Programs\ParamCard3D`（也可自定义为项目根目录，与源码/数据合并；升级 setup 默认沿用已安装目录）；安装 `ParamCard3D.exe`/`_internal`/`使用说明.txt`，并把 **`ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\ParamCard_AI_Kit.zip`**（程序工作文件夹，装完即可见，不用先启动）；同时建 `data\cards|detail|out`（`uninsneveruninstall`，卸载不删用户数据）；开始菜单「设备参数卡 3D 预览」「程序工作文件夹（含 AI 规范包）」「卸载 …」+ 可选桌面快捷方式；完成页可勾选「立即启动」。卸载只删安装文件（含 `data\AI_Kit\ParamCard_AI_Kit.zip`），保留用户卡片/导出。
-- 实测：双击向导安装到默认目录 → 文件齐全、`data\AI_Kit\ParamCard_AI_Kit.zip` 约 307 KB 存在、桌面与开始菜单快捷方式存在；启动后 seed 补齐 `data\cards|detail|out`；`GET /api/ai_kit`、`POST /api/open_ai_kit {"dry":true}` 返回工作文件夹 zip 路径，无 token 仍 403。
+- 实测：双击向导安装到默认目录 → 文件齐全、`data\AI_Kit\ParamCard_AI_Kit.zip` 约 307 KB 存在、桌面与开始菜单快捷方式存在；启动后补种 `data\cards`、`data\detail`（`data\out` 保持为空目录）；`GET /api/ai_kit`、`POST /api/open_ai_kit {"dry":true}` 返回工作文件夹 zip 路径，无 token 仍 403。
 - 注意：Git Bash 里调用 Setup 时 `/VERYSILENT` 这类参数会被 MSYS 当路径转换，静默安装请用 `cmd //c "dist\\ParamCard3D_1.0.0_setup.exe /VERYSILENT ..."` 或 `MSYS_NO_PATHCONV=1`；Inno 用 `AppId` 识别同一应用，重复运行 setup 会按升级/维护处理（`UsePreviousAppDir` 默认沿用旧目录）。
 
 **运行要求与提醒**
