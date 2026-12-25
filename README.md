@@ -3,6 +3,13 @@
 输入一张（或多张）设备参数卡 JSON → 程序内 3D 精细预览（含全部管口 / 定位点 / 粗模轮廓）→
 核对确认 → 直接导出 PDMS 12.1 可直接 `$M/` 导入的 Dblisting `.txt`。
 
+## 下载安装
+
+到 [Releases](https://github.com/XIAOMEI114/ParamCard3D/releases/latest) 下载：
+
+- `ParamCard3D_1.0.0_setup.exe` — Windows 安装包（推荐）
+- `ParamCard3D_1.0.0_win64.zip` — 绿色免安装版，解压后运行 `ParamCard3D.exe`
+
 ## 启动
 
 | 方式 | 操作 |
