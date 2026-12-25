@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设备参数卡 · 3D 预览与 PDMS Dblisting 导出</title>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo"></span>
+    <b>设备参数卡</b>
+    <span class="brand-sub">3D 预览 · 校验 · PDMS Dblisting 导出</span>
+  </div>
+  <div id="site-badge" class="badge" title="PDMS 站点 / 区域">—</div>
+  <div class="top-right">
+    <span id="aikit-msg" class="top-msg"></span>
+    <button type="button" id="btn-open-aikit" class="top-btn" title="在资源管理器中定位 AI 规范包 ParamCard_AI_Kit.zip（工作文件夹 data\AI_Kit，含给其他 AI 的规范、校验器与样例）">AI 规范包</button>
+    <span id="valid-badge" class="badge warn">加载中…</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ left ============================ -->
+  <aside id="left" class="panel">
+    <section>
+      <h3>参数卡 <small>勾选参与本次预览 / 导出</small></h3>
+      <div id="card-list" class="card-list"></div>
+      <label class="btn file-btn" for="file-input">
+        载入新参数卡 (.json)
+        <input type="file" id="file-input" accept=".json,application/json" hidden>
+      </label>
+    </section>
+
+    <section class="grow">
+      <h3>卡片内容 <small id="editor-title">未选择</small></h3>
+      <textarea id="card-editor" spellcheck="false" placeholder="点击上方参数卡名称载入 JSON；可修改数值后点“应用并刷新预览”"></textarea>
+      <div id="type-bar" class="type-bar is-disabled" aria-label="实体属性类型">
+        <div class="type-head">
+          <span class="type-title">属性类型</span>
+          <span id="type-target" class="type-target">未选中实体</span>
+        </div>
+        <div class="type-ctl">
+          <div class="seg type-seg" role="group" aria-label="PDMS 类型">
+            <button type="button" class="seg-btn" data-kind="EQUIPMENT" disabled title="EQUIPMENT 设备：NEW EQUIPMENT + SUBEQUIPMENT / BOX / CYLINDER（橙色）">设备</button>
+            <button type="button" class="seg-btn" data-kind="STRUCTURE" disabled title="STRUCTURE 结构：ZONE → STRU → FRMW → SCTN / PANEL（结构蓝白色）">结构</button>
+            <button type="button" class="seg-btn" data-kind="PIPING" disabled title="管道（PIPE / BRANCH）导出尚未支持，暂不可选">管道</button>
+          </div>
+          <button type="button" id="btn-kind-ok" class="btn primary kind-ok" disabled>确定</button>
+        </div>
+        <label class="type-scope" id="type-scope">
+          <input type="checkbox" id="kind-whole" disabled>
+          <span id="type-scope-text">改整张模型（不勾选：仅改选中的部件）</span>
+        </label>
+        <div id="type-state" class="type-state">未选中实体：先在 3D 视图中点选构件 / 管口 / 定位点。</div>
+        <div id="type-note" class="type-note" style="display:none"></div>
+      </div>
+      <div class="row">
+        <button id="btn-apply" class="btn primary" disabled>应用并刷新预览</button>
+        <button id="btn-save" class="btn" disabled>保存到文件</button>
+        <button id="btn-revert" class="btn" disabled title="放弃未保存修改，重新读取 cards/ 文件">还原</button>
+      </div>
+      <div id="editor-msg" class="msg"></div>
+    </section>
+  </aside>
+
+  <!-- ============================ stage ============================ -->
+  <section id="stage">
+    <canvas id="scene"></canvas>
+    <canvas id="axis-gizmo" aria-label="世界坐标方向指示（E 东红 / N 北绿 / U 上蓝）" title="世界坐标方向：E 东(红) · N 北(绿) · U 上(蓝)"></canvas>
+
+    <div id="toolbar">
+      <div class="tb-group" role="group" aria-label="视角">
+        <button type="button" class="tb" data-view="iso">斜视</button>
+        <button type="button" class="tb" data-view="front">正视</button>
+        <button type="button" class="tb" data-view="side">侧视</button>
+        <button type="button" class="tb" data-view="top">俯视</button>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="tb toggle on" id="tg-nozzles" title="显示 / 隐藏管口">管口</button>
+        <button type="button" class="tb toggle on" id="tg-labels" title="管口名称标签">标注</button>
+        <button type="button" class="tb toggle" id="tg-datums" title="PDMS 定位点 DATUM">定位点</button>
+        <button type="button" class="tb toggle" id="tg-coarse" title="PDMS 粗模将导出的形状（半透明轮廓）">粗模轮廓</button>
+        <button type="button" class="tb toggle on" id="tg-axes" title="坐标轴：场景原点 E 东(红) / N 北(绿) / U 上(蓝)；选中对象时在选中点显示同向三轴；右下角方向球始终随视角指示 E/N/U">坐标轴</button>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="tb" id="btn-rotate" title="自动旋转">旋转</button>
+        <button type="button" class="tb" id="btn-reset" title="复位视角">复位</button>
+        <button type="button" class="tb" id="btn-snapshot" disabled title="依次截取斜视 / 正视 / 侧视 / 俯视四张验收图（隐藏管口名称标注），保存到 data\out\snapshots\<所选卡片>\ 并列出下载链接">验收图</button>
+      </div>
+    </div>
+
+    <div id="legend" class="legend"></div>
+    <div id="tooltip" class="tooltip"></div>
+    <div id="hint" class="hint">左键拖动旋转 · 滚轮缩放 · 右键拖动平移 · <b>点击</b>构件 / 管口 / 定位点查看并编辑属性</div>
+    <div id="fallback"><div><b>三维视图未能启动</b><br>浏览器未启用 WebGL。请用 Chrome / Edge 打开并开启图形加速。</div></div>
+  </section>
+
+  <!-- ============================ right ============================ -->
+  <aside id="right" class="panel">
+    <section>
+      <h3>校验与统计</h3>
+      <div id="errors" class="errors"></div>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section>
+      <h3>选中对象属性 <small>可直接编辑</small></h3>
+      <div id="inspector" class="inspector"><div class="muted">点击三维视图中的设备构件、管口或定位点查看并编辑属性；模型类型在左侧“属性类型”里改。</div></div>
+    </section>
+
+    <section class="grow scroll">
+      <h3>设备 · 部件 · 管口</h3>
+      <div id="details"></div>
+    </section>
+
+    <section id="export-sec">
+      <h3>导出 PDMS Dblisting</h3>
+      <label class="field">输出文件名
+        <input id="out-name" value="PDMS_Models_coarse.txt" spellcheck="false">
+      </label>
+      <label class="chk"><input type="checkbox" id="confirm-chk">
+        <span>已核对参数卡与图纸 / 厂家资料一致，可以生成</span></label>
+      <button type="button" id="btn-precheck" class="btn wide" disabled
+        title="只读预检：在内存中生成粗模与精模、做回读自检并汇总校验提示（不写任何文件；不需要勾选确认）">导出预检（不写文件）</button>
+      <div class="row exp-row">
+        <button type="button" id="btn-export-coarse" class="btn big" disabled
+          title="粗模：每个部件导出一个包络体（有粗模组的按组定义：BOX / CYLINDER）">导出粗模</button>
+        <button type="button" id="btn-export-fine" class="btn primary big" disabled
+          title="精模：逐个图元导出（BOX / CYLINDER / CONE / CTORUS）">导出精模</button>
+      </div>
+      <div id="export-mode-note" class="ed-hint">粗模：每部件一个包络体（粗模组按定义）；精模：逐图元导出。均不改卡片配置；文件名未手改时按模式自动命名为 PDMS_Models_coarse.txt / PDMS_Models_fine.txt。</div>
+      <div id="export-result" class="msg"></div>
+    </section>
+  </aside>
+</main>
+
+<!-- preflight (dry-run) modal: coarse + fine summary, read-back result, validation findings -->
+<div id="precheck-modal" class="modal-mask" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="precheck-title">
+    <div class="modal-head">
+      <b id="precheck-title">导出预检（粗模 / 精模，不写文件）</b>
+      <button type="button" id="precheck-close" class="modal-x" title="关闭" aria-label="关闭">×</button>
+    </div>
+    <div id="precheck-body" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="web/vendor/three.min.js"></script>
+<script src="web/vendor/OrbitControls.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

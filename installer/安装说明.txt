@@ -1,0 +1,28 @@
+﻿设备参数卡 3D 预览 —— 安装说明
+================================
+
+本安装程序会安装：
+  · 设备参数卡 3D 预览程序（ParamCard3D.exe 及运行库）
+  · 程序工作文件夹 data\（参数卡 cards\、几何库 detail\、导出 out\）
+  · AI 规范包：data\AI_Kit\ParamCard_AI_Kit.zip
+
+AI 规范包是什么
+  是给“其他电脑上的 AI”用的资料压缩包，里面包含：
+    AI_CARD_AUTHORING.md   卡片 JSON 生产规范（对方 AI 必读）
+    AI_PROMPT.md           开工提示词模板
+    schema\ core\ validate_card.py   可执行校验器
+    cards\ detail\         3 套完整样例
+    server.py web\         可选的本机 3D 预览
+  把 ParamCard_AI_Kit.zip 发给对方，解压后让对方 AI 先读 AI_CARD_AUTHORING.md，
+  按规范产出 cards\<ID>.json 与 detail\<ID>.json，并运行 python validate_card.py
+  直到 0 错误。
+
+安装完成后在哪里找到 AI 规范包
+  1) 安装目录下的程序工作文件夹：data\AI_Kit\ParamCard_AI_Kit.zip
+     （开始菜单“打开程序工作文件夹”可直接打开）
+  2) 启动程序后，窗口右上角的「AI 规范包」按钮会在资源管理器中定位该压缩包。
+
+说明
+  · 默认按当前用户安装（不需要管理员权限）。
+  · 首次运行会把内置样例参数卡复制到 data\cards\ 等目录；升级不会覆盖你的修改。
+  · 卸载不会删除 data\ 下你自己的参数卡与导出文件。

@@ -1,0 +1,861 @@
+{
+  "schema": "equipment-card/v1",
+  "id": "WBFRAME",
+  "equipment": {
+    "name": "装置钢框架平台",
+    "model": "EL-0.150 ~ EL+15.850",
+    "type": "STEEL FRAME PLATFORM",
+    "desc": "STEEL FRAME PLATFORM EL-0.150 TO EL+15.850 (4 STOREYS, 14.45M X 6.0M, FROM DWG)",
+    "func": "STEEL STRUCTURE",
+    "qty": 1,
+    "unit": "mm"
+  },
+  "pdms": {
+    "kind": "STRUCTURE",
+    "site": "WBPLANT",
+    "zone": "WBSTEEL",
+    "zone_func": "Steelwork - General",
+    "equipment": "PLATFORM",
+    "pos_mm": {
+      "E": 22000.0,
+      "N": 0.0,
+      "U": 0.0
+    },
+    "tag": "FR",
+    "func": "STEEL FRAME PLATFORM",
+    "attrs": [
+      "NUMBER 1"
+    ],
+    "extra_attrs": []
+  },
+  "lod": {
+    "preview": "detail",
+    "pdms": "coarse",
+    "coarse_groups": {
+      "GRATE_L1": {
+        "shape": "box",
+        "desc": "LEVEL 4.000 GRATING DECK - ONE COARSE BOX",
+        "size_mm": [
+          14450.0,
+          6000.0,
+          50.0
+        ],
+        "pos_mm": [
+          7225.0,
+          3000.0,
+          4630.0
+        ]
+      },
+      "GRATE_L2": {
+        "shape": "box",
+        "desc": "LEVEL 8.000 GRATING DECK - ONE COARSE BOX",
+        "size_mm": [
+          14450.0,
+          6000.0,
+          50.0
+        ],
+        "pos_mm": [
+          7225.0,
+          3000.0,
+          8630.0
+        ]
+      },
+      "GRATE_L3": {
+        "shape": "box",
+        "desc": "LEVEL 12.000 GRATING DECK - ONE COARSE BOX",
+        "size_mm": [
+          14450.0,
+          6000.0,
+          50.0
+        ],
+        "pos_mm": [
+          7225.0,
+          3000.0,
+          12630.0
+        ]
+      },
+      "GRATE_L4": {
+        "shape": "box",
+        "desc": "LEVEL 16.000 GRATING DECK - ONE COARSE BOX",
+        "size_mm": [
+          14450.0,
+          6000.0,
+          50.0
+        ],
+        "pos_mm": [
+          7225.0,
+          3000.0,
+          16630.0
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "FR_FOOTING",
+      "desc": "RC PAD FOOTINGS, PEDESTALS AND BASE PLATES (8 SETS)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_COLUMNS",
+      "desc": "BOX COLUMNS GKZ1 300X350X16X16 (6) AND GKZ2 300X300X14X14 (2), 16M HIGH",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "COLUMN",
+        "by_cross": {
+          "300x350": "/DIN-SPEC/RHS350x350x10",
+          "300x300": "/DIN-SPEC/RHS300x300x10"
+        },
+        "by_code": {
+          "GKZ1": "/DIN-SPEC/RHS350x350x10",
+          "GKZ2": "/DIN-SPEC/RHS300x300x10"
+        }
+      }
+    },
+    {
+      "id": "FR_BEAMS_L1",
+      "desc": "EL+4.000 BEAMS GL40 HN400x200x8x13 / GL30 HN300x150 / GL25 HN250x125 / GL20 HN200x100",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "400": "/DIN-SPEC/IPE400",
+          "300": "/DIN-SPEC/IPE300",
+          "250": "/DIN-SPEC/IPE240",
+          "200": "/DIN-SPEC/IPE200"
+        },
+        "by_code": {
+          "GL40": "/DIN-SPEC/IPE400",
+          "GL30": "/DIN-SPEC/IPE300",
+          "GL25": "/DIN-SPEC/IPE240",
+          "GL20": "/DIN-SPEC/IPE200"
+        }
+      }
+    },
+    {
+      "id": "FR_BEAMS_L2",
+      "desc": "EL+8.000 BEAMS GL40 HN400x200x8x13 / GL30 HN300x150 / GL25 HN250x125 / GL20 HN200x100",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "400": "/DIN-SPEC/IPE400",
+          "300": "/DIN-SPEC/IPE300",
+          "250": "/DIN-SPEC/IPE240",
+          "200": "/DIN-SPEC/IPE200"
+        },
+        "by_code": {
+          "GL40": "/DIN-SPEC/IPE400",
+          "GL30": "/DIN-SPEC/IPE300",
+          "GL25": "/DIN-SPEC/IPE240",
+          "GL20": "/DIN-SPEC/IPE200"
+        }
+      }
+    },
+    {
+      "id": "FR_BEAMS_L3",
+      "desc": "EL+12.000 BEAMS GL40 HN400x200x8x13 / GL30 HN300x150 / GL25 HN250x125 / GL20 HN200x100",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "400": "/DIN-SPEC/IPE400",
+          "300": "/DIN-SPEC/IPE300",
+          "250": "/DIN-SPEC/IPE240",
+          "200": "/DIN-SPEC/IPE200"
+        },
+        "by_code": {
+          "GL40": "/DIN-SPEC/IPE400",
+          "GL30": "/DIN-SPEC/IPE300",
+          "GL25": "/DIN-SPEC/IPE240",
+          "GL20": "/DIN-SPEC/IPE200"
+        }
+      }
+    },
+    {
+      "id": "FR_BEAMS_L4",
+      "desc": "EL+16.000 BEAMS GL40 HN400x200x8x13 / GL40a H400x300 / GL30 HN300x150 / GL25 HN250x125",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "400": "/DIN-SPEC/IPE400",
+          "300": "/DIN-SPEC/IPE300",
+          "250": "/DIN-SPEC/IPE240",
+          "200": "/DIN-SPEC/IPE200"
+        },
+        "by_code": {
+          "GL40": "/DIN-SPEC/IPE400",
+          "GL40a": "/DIN-SPEC/IPE400",
+          "GL30": "/DIN-SPEC/IPE300",
+          "GL25": "/DIN-SPEC/IPE240"
+        }
+      }
+    },
+    {
+      "id": "FR_JOISTS",
+      "desc": "SECONDARY JOISTS / DECK SUPPORTS (PREVIEW ONLY)",
+      "lod": "skip",
+      "struct": {
+        "mode": "skip"
+      }
+    },
+    {
+      "id": "FR_BRACES",
+      "desc": "YC ANGLE BRACES L75X6 AT BEAM SOFFIT (PREVIEW ONLY)",
+      "lod": "skip",
+      "struct": {
+        "mode": "skip"
+      }
+    },
+    {
+      "id": "FR_GRATING_L1",
+      "desc": "EL+4.000 CHECKERED PLATE DECKING (5MM)",
+      "lod": "coarse",
+      "coarse_group": "GRATE_L1",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_GRATING_L2",
+      "desc": "EL+8.000 CHECKERED PLATE DECKING (5MM)",
+      "lod": "coarse",
+      "coarse_group": "GRATE_L2",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_GRATING_L3",
+      "desc": "EL+12.000 CHECKERED PLATE DECKING (5MM)",
+      "lod": "coarse",
+      "coarse_group": "GRATE_L3",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_GRATING_L4",
+      "desc": "EL+16.000 CHECKERED PLATE DECKING (5MM)",
+      "lod": "coarse",
+      "coarse_group": "GRATE_L4",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_STAIR",
+      "lod": "fine",
+      "desc": "STAIR TREADS AND LANDING CHECKER PLATES 5MM (ST-1-004-17)",
+      "struct": {
+        "mode": "auto"
+      }
+    },
+    {
+      "id": "FR_STAIR_TL1",
+      "lod": "fine",
+      "desc": "STAIR STRINGER TL1 [22a CHANNEL, 2 PER FLIGHT, 32.66 DEG, 4 STOREYS",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "220": "/DIN-SPEC/IPE240"
+        },
+        "default": "/DIN-SPEC/IPE240",
+        "by_code": {
+          "TL1": "/DIN-SPEC/IPE240"
+        }
+      }
+    },
+    {
+      "id": "FR_STAIR_TL2",
+      "lod": "fine",
+      "desc": "STAIR LANDING BEAM TL2 HN250x125x6x9 (2 SIDE + 1 EDGE PER LANDING)",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_depth": {
+          "250": "/DIN-SPEC/IPE240"
+        },
+        "default": "/DIN-SPEC/IPE240",
+        "by_code": {
+          "TL2": "/DIN-SPEC/IPE240"
+        }
+      }
+    },
+    {
+      "id": "FR_STAIR_TZ1",
+      "lod": "fine",
+      "desc": "STAIR COLUMN TZ1 HW200x200x8x12, 2 PER STOREY AT MID-LANDING",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "COLUMN",
+        "by_cross": {
+          "200x200": "/DIN-SPEC/RHS300x300x10"
+        },
+        "default": "/DIN-SPEC/RHS300x300x10",
+        "by_code": {
+          "TZ1": "/DIN-SPEC/RHS300x300x10"
+        }
+      }
+    },
+    {
+      "id": "FR_RAILING",
+      "desc": "PERIMETER HANDRAIL 1100 HIGH WITH MID RAIL AND POSTS",
+      "lod": "fine",
+      "struct": {
+        "mode": "sctn",
+        "gtype": "BEAM",
+        "by_cross": {
+          "50x50": "/DIN-SPEC/RHS50x50x3.2",
+          "40x40": "/DIN-SPEC/RHS40x40x3.2"
+        },
+        "by_depth": {
+          "50": "/DIN-SPEC/RHS50x50x3.2",
+          "40": "/DIN-SPEC/RHS40x40x3.2"
+        }
+      }
+    },
+    {
+      "id": "EQ_SPT_P1401A",
+      "desc": "EQUIP SUPPORT P-1401A PUMP SKID [20A RING 290X400 + 5MM PLATE (ST-1-004-03)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1401B",
+      "desc": "EQUIP SUPPORT P-1401B PUMP SKID [20A RING 290X400 + 5MM PLATE (ST-1-004-03)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1401C",
+      "desc": "EQUIP SUPPORT P-1401C PUMP SKID [20A RING 290X400 + 5MM PLATE (ST-1-004-03)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1202A",
+      "desc": "EQUIP SUPPORT P-1202A PUMP SKID [20A RING 290X500 + 5MM PLATE (ST-1-004-03)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1202B",
+      "desc": "EQUIP SUPPORT P-1202B PUMP SKID [20A RING 290X500 + 5MM PLATE (ST-1-004-03)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_T1401",
+      "desc": "EQUIP SUPPORT T-1401 PAD BASE 4X 290X290 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1502",
+      "desc": "EQUIP SUPPORT V-1502 VESSEL BASE [20A RING 2100X2000 + 4 CORNER PADS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1301A",
+      "desc": "EQUIP SUPPORT V-1301A PAD BASE 2X 290X290 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1301B",
+      "desc": "EQUIP SUPPORT V-1301B PAD BASE 2X 290X290 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1202",
+      "desc": "EQUIP SUPPORT V-1202 VESSEL BASE [20A RING 1900X1900 + 4 CORNER PADS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1101",
+      "desc": "EQUIP SUPPORT V-1101 VESSEL BASE [20A RING 1800X1800 + 4 CORNER PADS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_V1204",
+      "desc": "EQUIP SUPPORT V-1204 PAD BASE 4X 290X290 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1501",
+      "desc": "EQUIP SUPPORT E-1501 PAD BASE 2X 290X290 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1103",
+      "desc": "EQUIP SUPPORT E-1103 PAD BASE 317X200 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1105",
+      "desc": "EQUIP SUPPORT E-1105 PAD BASE 4X 290X290 ON BEAMS 960X960 (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1104",
+      "desc": "EQUIP SUPPORT E-1104 PAD BASE 4X 290X290 ON BEAMS 960X960 (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1201",
+      "desc": "EQUIP SUPPORT E-1201 PAD BASE 310X150 ON BEAMS (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1106",
+      "desc": "EQUIP SUPPORT E-1106 PAD BASE 4X 290X290 ON BEAMS 960X960 (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1601A",
+      "desc": "EQUIP SUPPORT P-1601A PUMP SKID [20A RING 620X800 + 5MM PLATE (ST-1-004-05)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1601B",
+      "desc": "EQUIP SUPPORT P-1601B PUMP SKID [20A RING 620X800 + 5MM PLATE (ST-1-004-05)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_P1601C",
+      "desc": "EQUIP SUPPORT P-1601C PUMP SKID [20A RING 620X800 + 5MM PLATE (ST-1-004-05)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_E1102",
+      "desc": "EQUIP SUPPORT E-1102 VESSEL BASE [20A RING 1080X2000 (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_F1401",
+      "desc": "EQUIP SUPPORT F-1401 PAD BASE 2X 100X150 ON GL40 AT 600 (ST-1-004-14)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_T1601B",
+      "desc": "EQUIP SUPPORT T-1601B PAD BASE 8X 290X290 ON GL40A BEAMS (ST-1-004-07)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_SPT_T1601A",
+      "desc": "EQUIP SUPPORT T-1601A PAD BASE 12X 290X290 ON GL40A BEAMS (ST-1-004-07)",
+      "lod": "fine",
+      "struct": {
+        "mode": "auto",
+        "gtype": "BEAM",
+        "by_depth": {
+          "200": "/DIN-SPEC/IPE200",
+          "131": "/DIN-SPEC/IPE200",
+          "150": "/DIN-SPEC/IPE200"
+        },
+        "default": "/DIN-SPEC/IPE200"
+      }
+    },
+    {
+      "id": "EQ_P1401A",
+      "desc": "EQUIP P-1401A PUMP + MOTOR ON SKID 290X400 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1401B",
+      "desc": "EQUIP P-1401B PUMP + MOTOR ON SKID 290X400 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1401C",
+      "desc": "EQUIP P-1401C PUMP + MOTOR ON SKID 290X400 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1202A",
+      "desc": "EQUIP P-1202A PUMP + MOTOR ON SKID 290X500 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1202B",
+      "desc": "EQUIP P-1202B PUMP + MOTOR ON SKID 290X500 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_T1401",
+      "desc": "EQUIP T-1401 TOWER D440XH2400 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1502",
+      "desc": "EQUIP V-1502 VERTICAL VESSEL D1400XH2600 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1301A",
+      "desc": "EQUIP V-1301A VERTICAL VESSEL D900XH2100 SKIRT 300 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1301B",
+      "desc": "EQUIP V-1301B VERTICAL VESSEL D900XH2100 SKIRT 300 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1202",
+      "desc": "EQUIP V-1202 VERTICAL VESSEL D1600XH2900 SKIRT 850 ELEV 220 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1101",
+      "desc": "EQUIP V-1101 VERTICAL VESSEL D1400XH2600 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_V1204",
+      "desc": "EQUIP V-1204 VERTICAL VESSEL D1200XH2200 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1501",
+      "desc": "EQUIP E-1501 VERTICAL EXCHANGER D420XH1500 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1103",
+      "desc": "EQUIP E-1103 VERTICAL EXCHANGER D420XH1500 SKIRT 350 SCHEMATIC (ST-1-004-03)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1105",
+      "desc": "EQUIP E-1105 HORIZ VESSEL D1100XL1520 ALONG Z SCHEMATIC (ST-1-004-04)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1104",
+      "desc": "EQUIP E-1104 HORIZ VESSEL D1100XL1520 ALONG Z SCHEMATIC (ST-1-004-04)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1201",
+      "desc": "EQUIP E-1201 VERTICAL EXCHANGER D580XH1200 SKIRT 250 SCHEMATIC (ST-1-004-04)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1106",
+      "desc": "EQUIP E-1106 HORIZ VESSEL D1000XL1520 ALONG X SCHEMATIC (ST-1-004-05)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1601A",
+      "desc": "EQUIP P-1601A PUMP + MOTOR ON SKID 620X800 SCHEMATIC (ST-1-004-05)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1601B",
+      "desc": "EQUIP P-1601B PUMP + MOTOR ON SKID 620X800 SCHEMATIC (ST-1-004-05)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_P1601C",
+      "desc": "EQUIP P-1601C PUMP + MOTOR ON SKID 620X800 SCHEMATIC (ST-1-004-05)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_E1102",
+      "desc": "EQUIP E-1102 HORIZ VESSEL D1320XL5620 ALONG Z SCHEMATIC (ST-1-004-06)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_F1401",
+      "desc": "EQUIP F-1401 HORIZ VESSEL D620XL1090 ALONG Z SCHEMATIC (ST-1-004-06)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_T1601B",
+      "desc": "EQUIP T-1601B PACKAGE UNIT 2590X4540XH2200 SCHEMATIC (ST-1-004-06)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    },
+    {
+      "id": "EQ_T1601A",
+      "desc": "EQUIP T-1601A PACKAGE UNIT 2590X4540XH2200 SCHEMATIC (ST-1-004-06)",
+      "lod": "fine",
+      "kind": "EQUIPMENT"
+    }
+  ],
+  "nozzles": [],
+  "source": {
+    "drawing": "装置土建基础详图.dwg",
+    "sheets": "EL+3.850 / EL+7.850 / EL+11.850 / EL+15.850 结构布置图",
+    "note": "GEOMETRY FROM 2D FRAMING PLANS (PRIMARY BEAMS) + STAIR REBUILT FROM ST-1-004-17 (TL1 [22a, TL2 HN250x125x6x9, TZ1 HW200x200x8x12); MEMBERS TAGGED PER MATERIAL SCHEDULE (GL40 HN400x200x8x13, GL40a H400x300x10x16, GL30 HN300x150x6.5x9, GL25 HN250x125x6x9, GL20 HN200x100x8x12, GKZ1 BOX300x350x16x16, GKZ2 BOX300x300x14x14); EQUIPMENT SUPPORTS EQ_SPT_* ADDED BY EQUIPMENT TAG PER ST-1-004 BASIS/SKID DETAILS (CHANNEL RING + PAD BLOCKS, SIMPLIFIED); PDMS SPEC STILL DIN-SPEC APPROX PENDING CN SECTION CATALOGUE; JOISTS/BRACES SCHEMATIC; CHECK AGAINST DESIGN BEFORE FABRICATION ; EQUIPMENT BODIES EQ_* (ALL 4 FLOORS, 25 UNITS) ARE SCHEMATIC: PLAN SIZE FROM ST-1-004-03/04/05/06 OUTLINES, HEIGHT/SKIRT/HEAD ASSUMED - VERIFY AGAINST VENDOR DATA",
+    "revision": "2026-12-24 (MEMBER CODES + EQ SUPPORTS + 25 EQUIPMENT BODIES SCHEMATIC)"
+  }
+}

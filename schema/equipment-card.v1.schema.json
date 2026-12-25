@@ -1,0 +1,471 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "equipment-card/v1",
+  "title": "Equipment parameter card v1 (single source of truth: preview detail + PDMS export LOD)",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "equipment",
+    "pdms",
+    "lod",
+    "parts",
+    "nozzles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "equipment-card/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "equipment": {
+      "type": "object",
+      "required": [
+        "name",
+        "model",
+        "type",
+        "desc",
+        "func",
+        "qty",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desc": {
+          "$ref": "#/definitions/ascii"
+        },
+        "func": {
+          "$ref": "#/definitions/ascii"
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "const": "mm"
+        }
+      }
+    },
+    "pdms": {
+      "type": "object",
+      "required": [
+        "site",
+        "zone",
+        "equipment",
+        "pos_mm",
+        "tag",
+        "func",
+        "attrs",
+        "extra_attrs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "site": {
+          "$ref": "#/definitions/name"
+        },
+        "zone": {
+          "$ref": "#/definitions/name"
+        },
+        "equipment": {
+          "$ref": "#/definitions/name"
+        },
+        "pos_mm": {
+          "type": "object",
+          "required": [
+            "E",
+            "N",
+            "U"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "E": {
+              "type": "number"
+            },
+            "N": {
+              "type": "number"
+            },
+            "U": {
+              "type": "number"
+            }
+          }
+        },
+        "tag": {
+          "$ref": "#/definitions/name"
+        },
+        "func": {
+          "$ref": "#/definitions/ascii"
+        },
+        "kind": {
+          "enum": [
+            "EQUIPMENT",
+            "STRUCTURE"
+          ],
+          "description": "card default kind; STRUCTURE exports ZONE > STRU > FRMW > SCTN/PANEL, EQUIPMENT exports NEW EQUIPMENT primitives"
+        },
+        "zone_func": {
+          "$ref": "#/definitions/ascii",
+          "description": "optional ZONE FUNC override; default = Steelwork - General for STRUCTURE cards, Equipment - above grade otherwise"
+        },
+        "attrs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ascii"
+          }
+        },
+        "extra_attrs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ascii"
+          }
+        }
+      }
+    },
+    "lod": {
+      "type": "object",
+      "required": [
+        "preview",
+        "pdms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "preview": {
+          "const": "detail"
+        },
+        "pdms": {
+          "enum": [
+            "coarse",
+            "detail"
+          ]
+        },
+        "coarse_groups": {
+          "type": "object",
+          "description": "per coarse_group shape; omitted groups default to box (bbox of their parts)",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "shape"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "shape": {
+                "enum": [
+                  "box",
+                  "cylinder"
+                ]
+              },
+              "axis": {
+                "enum": [
+                  "E",
+                  "N",
+                  "U"
+                ],
+                "description": "cylinder only: cylinder axis in PDMS equipment-local axes (default U = vertical)"
+              },
+              "desc": {
+                "type": "string",
+                "minLength": 1
+              },
+              "diameter_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "cylinder only; default = min span of the group bbox across the two non-axis directions"
+              },
+              "heig_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "cylinder only; default = span of the group bbox along the axis"
+              },
+              "pos_mm": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "description": "centre of the coarse primitive in PDMS equipment-local mm [E,N,U]; default = centre of the group bbox"
+              },
+              "size_mm": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "description": "box only: explicit [XLEN,YLEN,ZLEN] in mm; default = span of the group bbox"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "desc",
+          "lod"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/name"
+          },
+          "desc": {
+            "$ref": "#/definitions/ascii"
+          },
+          "lod": {
+            "enum": [
+              "coarse",
+              "fine",
+              "skip"
+            ],
+            "description": "coarse = detail in preview, collapsed into its coarse_group bbox box in PDMS; fine = exported as modelled; skip = preview only"
+          },
+          "coarse_group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z0-9_]+$",
+            "description": "coarse only: parts sharing a coarse_group collapse into ONE bounding box"
+          },
+          "kind": {
+            "enum": [
+              "EQUIPMENT",
+              "STRUCTURE"
+            ],
+            "description": "optional per-part override of pdms.kind; EQUIPMENT part in a STRUCTURE card exports as standalone EQUIPMENT <EQ>_<PART>, STRUCTURE part in an EQUIPMENT card exports under sibling STRU <EQ>_ST"
+          },
+          "struct": {
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "sctn",
+                  "panel",
+                  "auto",
+                  "skip"
+                ],
+                "description": "auto = thin horizontal slabs to PANEL, members to SCTN"
+              },
+              "gtype": {
+                "enum": [
+                  "BEAM",
+                  "COLUMN"
+                ]
+              },
+              "by_cross": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "by_depth": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "default": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "by_code": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "description": "mesh.code (member mark from material schedule, e.g. GL40) -> PDMS section catalogue spec; takes priority over by_depth / by_cross"
+              }
+            }
+          }
+        }
+      }
+    },
+    "nozzles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/nozzle"
+      }
+    },
+    "external_piping_groups": {
+      "type": "array",
+      "description": "Schematic external piping per tie-in: each entry becomes its own EQUIPMENT with one tie-in NOZZLE",
+      "items": {
+        "type": "object",
+        "required": [
+          "equipment",
+          "func",
+          "desc",
+          "tag",
+          "piping_x_m",
+          "nozzle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "equipment": {
+            "$ref": "#/definitions/name"
+          },
+          "func": {
+            "$ref": "#/definitions/ascii"
+          },
+          "desc": {
+            "$ref": "#/definitions/ascii"
+          },
+          "tag": {
+            "$ref": "#/definitions/name"
+          },
+          "piping_x_m": {
+            "type": "number"
+          },
+          "nozzle": {
+            "$ref": "#/definitions/nozzle"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object"
+    }
+  },
+  "definitions": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "ascii": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[\\x20-\\x26\\x28-\\x7E]+$"
+    },
+    "nozzle": {
+      "type": "object",
+      "required": [
+        "name",
+        "datum",
+        "dir",
+        "pos_local_m",
+        "heig",
+        "radi",
+        "flange",
+        "desc",
+        "func",
+        "use",
+        "size",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "datum": {
+          "$ref": "#/definitions/name",
+          "description": "datum = <equipment>_<datum> under ZONE; 'TIEIN' for piping groups (no ORG datum)"
+        },
+        "dir": {
+          "enum": [
+            "+U",
+            "-U",
+            "+N",
+            "-N",
+            "+E",
+            "-E"
+          ]
+        },
+        "pos_local_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          },
+          "description": "three.js equipment-local (x, y, z) metres of flange face centre; y = up"
+        },
+        "heig": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "mm, nozzle projection opposite to dir"
+        },
+        "radi": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "mm, pipe outer radius"
+        },
+        "flange": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          ],
+          "description": "[OD, thickness] mm, reference only (NOZZLE is a leaf element in PDMS 12.1)"
+        },
+        "desc": {
+          "$ref": "#/definitions/ascii"
+        },
+        "func": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "temp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pres": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

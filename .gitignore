@@ -1,0 +1,28 @@
+# ---- Python / PyInstaller / Inno Setup build outputs ----
+__pycache__/
+*.py[cod]
+build/
+dist/
+_internal/
+*.exe
+unins000.*
+使用说明.txt
+
+# ---- local runtime data (never commit) ----
+data/window-profile/
+data/instance.json
+data/desktop.log
+data/desktop.log.*
+data/AI_Kit/
+data/out/*
+!data/out/.gitkeep
+
+# ---- local backups / temp test dirs ----
+backup/
+_tmp*/
+
+# ---- editors / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

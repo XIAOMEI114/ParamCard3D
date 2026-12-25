@@ -1,0 +1,371 @@
+{
+  "schema": "equipment-card/v1",
+  "id": "BHCD-600T",
+  "equipment": {
+    "name": "冷却塔",
+    "model": "BHCD-600T",
+    "type": "FRP COOLING TOWER",
+    "desc": "FRP COOLING TOWER BHCD-600T (CONCEPT MODEL)",
+    "func": "COOLING TOWER",
+    "qty": 1,
+    "unit": "mm"
+  },
+  "pdms": {
+    "site": "WBPLANT",
+    "zone": "WBZONE",
+    "equipment": "TOWER",
+    "pos_mm": {
+      "E": -5600,
+      "N": 0,
+      "U": 0
+    },
+    "tag": "TW",
+    "func": "COOLING TOWER",
+    "attrs": [
+      "NUMBER 1"
+    ],
+    "extra_attrs": []
+  },
+  "lod": {
+    "preview": "detail",
+    "pdms": "coarse",
+    "coarse_groups": {
+      "BODY": {
+        "shape": "box",
+        "desc": "COOLING TOWER HOUSING - ONE COARSE BOX (FRP CASING SIZE, NOZZLES EXPOSED)",
+        "size_mm": [
+          4060,
+          7060,
+          2950
+        ],
+        "pos_mm": [
+          0,
+          0,
+          2725
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "TW_BASE",
+      "desc": "CONCRETE PADS, TOWER LEGS AND BRACES",
+      "lod": "fine"
+    },
+    {
+      "id": "TW_BASIN",
+      "desc": "BASIN - FRP BOTTOM TRAY",
+      "lod": "coarse",
+      "coarse_group": "BODY"
+    },
+    {
+      "id": "TW_CASING",
+      "desc": "FRP CASING PANELS AND STIFFENERS",
+      "lod": "coarse",
+      "coarse_group": "BODY"
+    },
+    {
+      "id": "TW_LOUVERS",
+      "desc": "AIR INLET LOUVERS",
+      "lod": "coarse",
+      "coarse_group": "BODY"
+    },
+    {
+      "id": "TW_DOOR",
+      "desc": "ACCESS DOOR",
+      "lod": "coarse",
+      "coarse_group": "BODY"
+    },
+    {
+      "id": "TW_LADDER",
+      "desc": "LADDER AND SAFETY CAGE",
+      "lod": "fine"
+    },
+    {
+      "id": "TW_ROOF",
+      "desc": "ROOF DECK",
+      "lod": "coarse",
+      "coarse_group": "BODY"
+    },
+    {
+      "id": "TW_FAN",
+      "desc": "FAN SHROUD, HUB AND BLADES",
+      "lod": "fine"
+    },
+    {
+      "id": "TW_MOTOR",
+      "desc": "FAN MOTOR AND SUPPORT",
+      "lod": "fine"
+    },
+    {
+      "id": "TW_RAILING",
+      "desc": "TOP HANDRAIL AND POSTS",
+      "lod": "fine"
+    },
+    {
+      "id": "TW_HOOD",
+      "desc": "FRP DRIFT ELIMINATOR HOODS",
+      "lod": "fine"
+    }
+  ],
+  "nozzles": [
+    {
+      "name": "TW_N1",
+      "datum": "N1",
+      "dir": "+N",
+      "heig": 52.5,
+      "radi": 85,
+      "flange": [
+        268,
+        45
+      ],
+      "desc": "INLET WATER DN150",
+      "func": "INLET",
+      "use": "进水",
+      "size": "DN150（示意）",
+      "basis": "示意·待核",
+      "note": "集水盘 -z 端壁，接管示意 r=85",
+      "pos_local_m": [
+        -0.55,
+        1.55,
+        -3.5525
+      ]
+    },
+    {
+      "name": "TW_N2",
+      "datum": "N2",
+      "dir": "-U",
+      "heig": 55,
+      "radi": 175,
+      "flange": [
+        490,
+        55
+      ],
+      "desc": "OUTLET WATER DN350",
+      "func": "OUTLET",
+      "use": "出水",
+      "size": "DN350（示意）",
+      "basis": "示意·待核",
+      "note": "集水盘底面，垂直向下；HEIG=55（法兰厚），POS 在法兰底面",
+      "pos_local_m": [
+        0.42,
+        1.195,
+        -3.02
+      ]
+    },
+    {
+      "name": "TW_N3",
+      "datum": "N3",
+      "dir": "+N",
+      "heig": 52.5,
+      "radi": 48,
+      "flange": [
+        152,
+        45
+      ],
+      "desc": "OVERFLOW DN80",
+      "func": "OVERFLOW",
+      "use": "溢流",
+      "size": "DN80（示意）",
+      "basis": "示意·待核",
+      "pos_local_m": [
+        -1.08,
+        1.7,
+        -3.5525
+      ]
+    },
+    {
+      "name": "TW_N4",
+      "datum": "N4",
+      "dir": "+N",
+      "heig": 52.5,
+      "radi": 48,
+      "flange": [
+        152,
+        45
+      ],
+      "desc": "DRAIN DN80",
+      "func": "DRAIN",
+      "use": "排污",
+      "size": "DN80（示意）",
+      "basis": "示意·待核",
+      "pos_local_m": [
+        1.12,
+        1.42,
+        -3.5525
+      ]
+    },
+    {
+      "name": "TW_N5",
+      "datum": "N5",
+      "dir": "+N",
+      "heig": 52.5,
+      "radi": 32,
+      "flange": [
+        102,
+        45
+      ],
+      "desc": "MAKE-UP WATER DN50",
+      "func": "MAKEUP",
+      "use": "补水",
+      "size": "DN50（示意）",
+      "basis": "示意·待核",
+      "pos_local_m": [
+        1.58,
+        1.62,
+        -3.5525
+      ]
+    }
+  ],
+  "external_piping_groups": [
+    {
+      "equipment": "DN350",
+      "func": "OUTLET WATER",
+      "desc": "OUTLET WATER DN350 - EXTERNAL PIPING (SCHEMATIC, NOT FOR FABRICATION)",
+      "tag": "TP350",
+      "piping_x_m": 0.42,
+      "nozzle": {
+        "name": "DN350_OUT",
+        "dir": "+N",
+        "heig": 60,
+        "radi": 175,
+        "flange": [
+          520,
+          60
+        ],
+        "desc": "OUTLET WATER DN350 TIE-IN FLANGE FACE",
+        "func": "OUTLET",
+        "use": "出水管起管点",
+        "size": "DN350 / 法兰 Ø520×60",
+        "basis": "示意·待核",
+        "note": "配管起点：末端法兰外端面，朝北(+N)",
+        "pos_local_m": [
+          0.42,
+          0.64,
+          -4.14
+        ],
+        "datum": "TIEIN"
+      }
+    },
+    {
+      "equipment": "DN150",
+      "func": "INLET WATER",
+      "desc": "INLET WATER DN150 - EXTERNAL PIPING (SCHEMATIC, NOT FOR FABRICATION)",
+      "tag": "TP150",
+      "piping_x_m": -0.55,
+      "nozzle": {
+        "name": "DN150_IN",
+        "dir": "-U",
+        "heig": 50,
+        "radi": 85,
+        "flange": [
+          323,
+          50
+        ],
+        "desc": "INLET WATER DN150 TIE-IN FLANGE FACE",
+        "func": "INLET",
+        "use": "进水管起管点",
+        "size": "DN150 / 法兰 Ø323×50",
+        "basis": "示意·待核",
+        "note": "配管起点：落地法兰外端面，朝下(-U)",
+        "pos_local_m": [
+          -0.55,
+          0,
+          -3.86
+        ],
+        "datum": "TIEIN"
+      }
+    },
+    {
+      "equipment": "DN80_OVERFLOW",
+      "func": "OVERFLOW",
+      "desc": "OVERFLOW DN80 - EXTERNAL PIPING (SCHEMATIC, NOT FOR FABRICATION)",
+      "tag": "TP80O",
+      "piping_x_m": -1.08,
+      "nozzle": {
+        "name": "DN80_OVERFLOW_IN",
+        "dir": "-U",
+        "heig": 50,
+        "radi": 48,
+        "flange": [
+          182.4,
+          50
+        ],
+        "desc": "OVERFLOW DN80 TIE-IN FLANGE FACE",
+        "func": "OVERFLOW",
+        "use": "溢流管起管点",
+        "size": "DN80 / 法兰 Ø182.4×50",
+        "basis": "示意·待核",
+        "note": "配管起点：落地法兰外端面，朝下(-U)",
+        "pos_local_m": [
+          -1.08,
+          0,
+          -3.86
+        ],
+        "datum": "TIEIN"
+      }
+    },
+    {
+      "equipment": "DN80_DRAIN",
+      "func": "DRAIN",
+      "desc": "DRAIN DN80 - EXTERNAL PIPING (SCHEMATIC, NOT FOR FABRICATION)",
+      "tag": "TP80D",
+      "piping_x_m": 1.12,
+      "nozzle": {
+        "name": "DN80_DRAIN_IN",
+        "dir": "-U",
+        "heig": 50,
+        "radi": 48,
+        "flange": [
+          182.4,
+          50
+        ],
+        "desc": "DRAIN DN80 TIE-IN FLANGE FACE",
+        "func": "DRAIN",
+        "use": "排污管起管点",
+        "size": "DN80 / 法兰 Ø182.4×50",
+        "basis": "示意·待核",
+        "note": "配管起点：落地法兰外端面，朝下(-U)",
+        "pos_local_m": [
+          1.12,
+          0,
+          -3.86
+        ],
+        "datum": "TIEIN"
+      }
+    },
+    {
+      "equipment": "DN50",
+      "func": "MAKE-UP WATER",
+      "desc": "MAKE-UP WATER DN50 - EXTERNAL PIPING (SCHEMATIC, NOT FOR FABRICATION)",
+      "tag": "TP50",
+      "piping_x_m": 1.58,
+      "nozzle": {
+        "name": "DN50_IN",
+        "dir": "-U",
+        "heig": 50,
+        "radi": 32,
+        "flange": [
+          121.6,
+          50
+        ],
+        "desc": "MAKE-UP WATER DN50 TIE-IN FLANGE FACE",
+        "func": "MAKEUP",
+        "use": "补水管起管点",
+        "size": "DN50 / 法兰 Ø121.6×50",
+        "basis": "示意·待核",
+        "note": "配管起点：落地法兰外端面，朝下(-U)",
+        "pos_local_m": [
+          1.58,
+          0,
+          -3.86
+        ],
+        "datum": "TIEIN"
+      }
+    }
+  ],
+  "source": {
+    "drawing": "冷却塔总图（示意三维重建）",
+    "note": "管口坐标/标高来自示意建模，正式下料前需按厂家管口方位图/基础图核对"
+  }
+}

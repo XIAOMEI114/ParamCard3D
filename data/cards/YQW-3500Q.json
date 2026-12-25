@@ -1,0 +1,443 @@
+{
+  "schema": "equipment-card/v1",
+  "id": "YQW-3500Q",
+  "equipment": {
+    "name": "燃气有机热载体锅炉",
+    "model": "YQW-3500Q",
+    "type": "ORGANIC HEAT CARRIER BOILER",
+    "desc": "YQW-3500Q ORGANIC HEAT CARRIER BOILER (CONCEPT MODEL)",
+    "func": "HEAT CARRIER BOILER",
+    "qty": 1,
+    "unit": "mm"
+  },
+  "pdms": {
+    "site": "WBPLANT",
+    "zone": "WBZONE",
+    "equipment": "BOILER",
+    "pos_mm": {
+      "E": 4600.0,
+      "N": 0.0,
+      "U": 0.0
+    },
+    "tag": "BL",
+    "func": "HEAT CARRIER BOILER",
+    "attrs": [
+      "NUMBER 1",
+      "USRWEIGHT 16000"
+    ],
+    "extra_attrs": [
+      "DESP 3500 1.5 320 290 0"
+    ]
+  },
+  "lod": {
+    "preview": "detail",
+    "pdms": "coarse",
+    "coarse_groups": {
+      "DRUM": {
+        "shape": "cylinder",
+        "axis": "E",
+        "diameter_mm": 2040,
+        "heig_mm": 4500,
+        "pos_mm": [
+          -450,
+          0,
+          1600
+        ],
+        "desc": "DRUM SHELL - PLAIN HORIZONTAL CYLINDER ALONG E (BANDS AND END COVERS OMITTED)"
+      },
+      "FLUE": {
+        "shape": "box",
+        "pos_mm": [
+          1865,
+          0,
+          2775
+        ],
+        "size_mm": [
+          1530,
+          960,
+          770
+        ],
+        "desc": "FLUE GAS DUCT ON TOP OF DRUM - ONE COARSE BOX"
+      },
+      "PREHEATER": {
+        "shape": "box",
+        "desc": "AIR PREHEATER CASING - ONE COARSE BOX (WINDOWS AND SUPPORTS OMITTED)"
+      },
+      "CHIMNEY": {
+        "shape": "cylinder",
+        "axis": "U",
+        "diameter_mm": 520,
+        "heig_mm": 5900,
+        "pos_mm": [
+          3980,
+          -550,
+          2950
+        ],
+        "desc": "STACK - VERTICAL CYLINDER"
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "BL_BASE",
+      "desc": "CONCRETE PADS, STEEL SKID AND SADDLES",
+      "lod": "fine"
+    },
+    {
+      "id": "BL_SHELL",
+      "desc": "DRUM SHELL, END COVERS, BANDS AND NAMEPLATE",
+      "lod": "coarse",
+      "coarse_group": "DRUM"
+    },
+    {
+      "id": "BL_BURNER",
+      "desc": "BURNER ASSEMBLY AND GAS TRAIN",
+      "lod": "fine"
+    },
+    {
+      "id": "BL_FLUE",
+      "desc": "FLUE GAS DUCT FROM DRUM TO PREHEATER",
+      "lod": "coarse",
+      "coarse_group": "FLUE"
+    },
+    {
+      "id": "BL_PREHEATER",
+      "desc": "AIR PREHEATER CASING, WINDOWS AND SUPPORT",
+      "lod": "coarse",
+      "coarse_group": "PREHEATER"
+    },
+    {
+      "id": "BL_BLOWER",
+      "desc": "COMBUSTION AIR BLOWER",
+      "lod": "fine"
+    },
+    {
+      "id": "BL_CHIMNEY",
+      "desc": "STACK (POST-ADDITION, OUTSIDE 6800 ENVELOPE)",
+      "lod": "coarse",
+      "coarse_group": "CHIMNEY"
+    }
+  ],
+  "nozzles": [
+    {
+      "name": "BL_A",
+      "datum": "A",
+      "dir": "+U",
+      "heig": 530,
+      "radi": 105,
+      "flange": [
+        320,
+        50
+      ],
+      "desc": "THERMAL OIL INLET DN200 SO200(B)-16 RF HG/T20592",
+      "func": "INLET",
+      "use": "导热油进口",
+      "size": "DN200 SO200(B)-16 RF / HG/T20592 / 突面",
+      "basis": "规格可确认·方位示意",
+      "temp": 290,
+      "pres": 1.5,
+      "pos_local_m": [
+        -1.9,
+        3.15,
+        0.35
+      ]
+    },
+    {
+      "name": "BL_B",
+      "datum": "B",
+      "dir": "+U",
+      "heig": 530,
+      "radi": 105,
+      "flange": [
+        320,
+        50
+      ],
+      "desc": "THERMAL OIL OUTLET DN200 SO200(B)-16 RF HG/T20592",
+      "func": "OUTLET",
+      "use": "导热油出口",
+      "size": "DN200 SO200(B)-16 RF / HG/T20592 / 突面",
+      "basis": "规格可确认·方位示意",
+      "temp": 320,
+      "pres": 1.5,
+      "pos_local_m": [
+        0.9,
+        3.15,
+        0.35
+      ]
+    },
+    {
+      "name": "BL_C",
+      "datum": "C",
+      "dir": "+U",
+      "heig": 510,
+      "radi": 250,
+      "flange": null,
+      "desc": "FLUE GAS OUTLET 500X800 FLAT FACE",
+      "func": "FLUE",
+      "use": "排烟口",
+      "size": "500×800 / 平面",
+      "basis": "规格可确认·方位示意",
+      "note": "矩形烟道口 500(x)×800(z)，RADI=250 为等效半宽",
+      "pos_local_m": [
+        1.35,
+        3.13,
+        0
+      ]
+    },
+    {
+      "name": "BL_D",
+      "datum": "D",
+      "dir": "-E",
+      "heig": 692.5,
+      "radi": 370,
+      "flange": [
+        740,
+        35
+      ],
+      "desc": "BURNER INTERFACE (SEE BURNER MANUAL)",
+      "func": "BURNER",
+      "use": "燃烧器接口",
+      "size": "见燃烧器说明书 / 突面",
+      "basis": "规格待燃烧器资料·方位示意",
+      "pos_local_m": [
+        -3.3925,
+        1.6,
+        0
+      ]
+    },
+    {
+      "name": "BL_E",
+      "datum": "E",
+      "dir": "+U",
+      "heig": 105,
+      "radi": 40,
+      "flange": [
+        140,
+        40
+      ],
+      "desc": "FLAME OBSERVATION PORT D45 XN0066.0",
+      "func": "OBSERV",
+      "use": "火焰观察口",
+      "size": "Φ45 / XN0066.0 / 平面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -2.46,
+        2.62,
+        -0.45
+      ]
+    },
+    {
+      "name": "BL_F1",
+      "datum": "F1",
+      "dir": "+N",
+      "heig": 420,
+      "radi": 35,
+      "flange": [
+        110,
+        35
+      ],
+      "desc": "BLOWDOWN DN25 SO25(B)-16 RF HG/T20592",
+      "func": "BLOWDOWN",
+      "use": "排污口 1",
+      "size": "DN25 SO25(B)-16 RF / HG/T20592 / 表注平面",
+      "basis": "规格可确认·方位示意",
+      "note": "管口表 f1~2；方位为示意（筒体下部）",
+      "pos_local_m": [
+        -1.6,
+        0.6,
+        -1.2
+      ]
+    },
+    {
+      "name": "BL_F2",
+      "datum": "F2",
+      "dir": "+N",
+      "heig": 420,
+      "radi": 35,
+      "flange": [
+        110,
+        35
+      ],
+      "desc": "BLOWDOWN DN25 SO25(B)-16 RF HG/T20592",
+      "func": "BLOWDOWN",
+      "use": "排污口 2",
+      "size": "DN25 SO25(B)-16 RF / HG/T20592 / 表注平面",
+      "basis": "规格可确认·方位示意",
+      "note": "管口表 f1~2；方位为示意（筒体下部）",
+      "pos_local_m": [
+        1.05,
+        0.6,
+        -1.2
+      ]
+    },
+    {
+      "name": "BL_G",
+      "datum": "G",
+      "dir": "+U",
+      "heig": 325,
+      "radi": 240,
+      "flange": [
+        580,
+        55
+      ],
+      "desc": "MANHOLE D480 XN1070.0",
+      "func": "MANHOLE",
+      "use": "检修孔",
+      "size": "Φ480 / XN1070.0 / 平面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -0.55,
+        2.945,
+        0
+      ]
+    },
+    {
+      "name": "BL_H1",
+      "datum": "H1",
+      "dir": "+U",
+      "heig": 260,
+      "radi": 35,
+      "flange": [
+        116,
+        45
+      ],
+      "desc": "THERMOWELL M16X1.5 XN2025",
+      "func": "TEMP",
+      "use": "炉管测温套管 1",
+      "size": "M16×1.5 / XN2025 / 突面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -1.35,
+        2.8175,
+        -0.35
+      ]
+    },
+    {
+      "name": "BL_H2",
+      "datum": "H2",
+      "dir": "+U",
+      "heig": 260,
+      "radi": 35,
+      "flange": [
+        116,
+        45
+      ],
+      "desc": "THERMOWELL M16X1.5 XN2025",
+      "func": "TEMP",
+      "use": "炉管测温套管 2",
+      "size": "M16×1.5 / XN2025 / 突面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -0.85,
+        2.8175,
+        -0.35
+      ]
+    },
+    {
+      "name": "BL_H3",
+      "datum": "H3",
+      "dir": "+U",
+      "heig": 260,
+      "radi": 35,
+      "flange": [
+        116,
+        45
+      ],
+      "desc": "THERMOWELL M16X1.5 XN2025",
+      "func": "TEMP",
+      "use": "炉管测温套管 3",
+      "size": "M16×1.5 / XN2025 / 突面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -0.2,
+        2.8175,
+        -0.35
+      ]
+    },
+    {
+      "name": "BL_H4",
+      "datum": "H4",
+      "dir": "+U",
+      "heig": 260,
+      "radi": 35,
+      "flange": [
+        116,
+        45
+      ],
+      "desc": "THERMOWELL M16X1.5 XN2025",
+      "func": "TEMP",
+      "use": "炉管测温套管 4",
+      "size": "M16×1.5 / XN2025 / 突面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        0.25,
+        2.8175,
+        -0.35
+      ]
+    },
+    {
+      "name": "BL_H5",
+      "datum": "H5",
+      "dir": "+U",
+      "heig": 260,
+      "radi": 35,
+      "flange": [
+        116,
+        45
+      ],
+      "desc": "THERMOWELL M16X1.5 XN2025",
+      "func": "TEMP",
+      "use": "炉管测温套管 5",
+      "size": "M16×1.5 / XN2025 / 突面",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        0.7,
+        2.8175,
+        -0.35
+      ]
+    },
+    {
+      "name": "BL_I",
+      "datum": "I",
+      "dir": "+U",
+      "heig": 419,
+      "radi": 55,
+      "flange": [
+        200,
+        45
+      ],
+      "desc": "NITROGEN EXTINGUISHING PL50-10 RF2 JB/T81",
+      "func": "N2",
+      "use": "氮气灭火口",
+      "size": "PL 50-10 RF2 / JB/T81 / 表注螺纹",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        1.58,
+        2.9075,
+        -0.5
+      ]
+    },
+    {
+      "name": "BL_J",
+      "datum": "J",
+      "dir": "+U",
+      "heig": 261,
+      "radi": 30,
+      "flange": [
+        100,
+        40
+      ],
+      "desc": "COMPRESSED AIR RP1/2",
+      "func": "AIR",
+      "use": "压缩空气接口",
+      "size": "RP1/2 / 螺纹",
+      "basis": "规格可确认·方位示意",
+      "pos_local_m": [
+        -2.25,
+        2.72,
+        -0.55
+      ]
+    }
+  ],
+  "external_piping_groups": []
+}
