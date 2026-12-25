@@ -14,13 +14,13 @@
 
 | 方式 | 操作 |
 |---|---|
-| **桌面版（推荐）** | 双击根目录 `ParamCard3D.exe`（安装版）或 `dist\ParamCard3D\ParamCard3D.exe`（绿色版 / 本机重新打包产物）；弹出无地址栏的应用窗口，详见下文“桌面版（打包为软件）” |
+| **桌面版（推荐）** | 双击根目录 `ParamCard3D.exe`（安装版）或 `dist\ParamCard3D\ParamCard3D.exe`（绿色版 / 本地重新打包产物）；弹出无地址栏的应用窗口，详见下文“桌面版（打包为软件）” |
 | 源码桌面模式 | 在本目录执行 `python desktop.py`（与 exe 行为一致，直接跑源码） |
 | 浏览器模式 | 双击 `start.bat`，或 `python server.py 8765 --open`，浏览器打开 `http://127.0.0.1:8765/` |
 
 运行只依赖 Python 标准库（打包 exe 不需要装 Python）；Three.js r128 已放在 `web/vendor/`，离线可用。
 
-> **统一项目/安装目录：`D://ParamCard3D//`**（本目录）。根目录同时放安装好的程序（`ParamCard3D.exe`、`_internal\`、`unins000.*`、`使用说明.txt`）和全部源码/脚本/打包产物（`desktop.py`、`server.py`、`core\`、`web\`、`scripts\`、`installer\`、`dist\`……）；
+> **项目 / 安装目录：本项目根目录**（下文未注明时，路径均相对此处）。根目录同时放安装好的程序（`ParamCard3D.exe`、`_internal\`、`unins000.*`、`使用说明.txt`）和全部源码/脚本/打包产物（`desktop.py`、`server.py`、`core\`、`web\`、`scripts\`、`installer\`、`dist\`……）；
 > **唯一工作数据目录是 `data\`**（`data\cards\` 参数卡、`data\detail\` 几何库、`data\out\` 导出、`data\AI_Kit\` 规范包）：安装版、源码模式 `python desktop.py` / `python server.py`、建模脚本、校验器、打包脚本都读写这一份，不再有第二份 `cards/ detail/ out/` 副本。
 > 首次运行/打包只会把样例**补缺失**到 `data\`（仅 `cards/`、`detail/`；`out/` 是纯输出目录，不内置不补种）；升级只替换程序文件，不覆盖用户数据；备份或迁移只需拷走整个 `data\`。
 
@@ -132,7 +132,7 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 | `core/scene.py` | 预览场景 JSON：精细图元、粗模形状、管口、定位点；跨卡片一致性检查；每台设备附 `nozzle_warnings`（来自 `detail_check.nozzle_bbox_findings` 的 D-180，UI 在滑块调参时即时显示） |
 | `server.py` | 本地 HTTP 服务（仅 127.0.0.1）：`/api/state` `/api/card` `/api/scene` `/api/export` `/api/snapshot` `/api/save_card` `/api/upload` `/api/download` `/api/activate` `/api/open_out` `/api/ai_kit` `/api/open_ai_kit`（后两个：返回/在资源管理器定位工作文件夹里的 `data\AI_Kit\ParamCard_AI_Kit.zip`，`open_ai_kit` 可带 `{"dry":true}` 只解析路径）；`/api/*` 需 `X-API-Token`（`/api/download` 只读豁免），token 每次启动随机生成并注入 `index.html` 的 `window.__API_TOKEN`，`app.js` 自动带在 fetch 头里；Host 头只接受 127.0.0.1/localhost；`create_server(port, token, on_activate)` 端口占用时自动改用空闲端口；支持 `PARAMCARD_DATA` / `PARAMCARD_WEB` 改写数据/前端目录；POST 请求体上限 24 MB |
 | `desktop.py` | 桌面启动器：**数据目录 = 程序/脚本同目录 `data\`**（打包版 exe 同目录、源码版脚本同目录，`--data`/`PARAMCARD_DATA` 可覆盖），首次运行把内置 `cards/detail` 样例**只补缺失**（`out` 是纯输出目录，不内置、不补种，打开程序不会往 `data\out` 里塞任何文件），每次启动把内置 `AI_Kit/ParamCard_AI_Kit.zip` 同步到 `data\AI_Kit\`；单实例互斥量（`Local\ParamCard3D_SingleInstance`，第二次启动 POST `/api/activate` 把已有窗口置前并退出；若对方正在启动或退出则重试约 6 s，对方已退出就接管互斥量）、启动本地服务、用 Edge/Chrome `--app=URL` + 独立 profile（`data/window-profile`）开无地址栏应用窗口——启动前先清理仍占用该 profile 的残留浏览器进程，并结束本工具遗留的 `python server.py ...` 预览服务（按 cmdline 含 `server.py` 且工作目录里的 `server.py` 含本项目标记识别，不动其他 Python 进程），运行期间按“属于本 profile 的可见应用窗口”判断是否打开/关闭（不看 msedge.exe 启动进程的退出），窗口关闭后清理残留浏览器进程、停服务退出；无 Edge/Chrome 时退回默认浏览器 |
-| `installer/ParamCard3D.iss`、`installer/安装说明.txt` | Inno Setup 7 安装脚本 + 向导前说明页：安装 `dist/ParamCard3D/*` 到 `{autopf}\ParamCard3D`（当前用户默认 `%LOCALAPPDATA%\Programs\ParamCard3D`，本机装在 `D://ParamCard3D`，无需管理员），并把 `ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\`；建开始菜单/桌面快捷方式与卸载项；简体中文向导 |
+| `installer/ParamCard3D.iss`、`installer/安装说明.txt` | Inno Setup 7 安装脚本 + 向导前说明页：安装 `dist/ParamCard3D/*` 到 `{autopf}\ParamCard3D`（当前用户默认 `%LOCALAPPDATA%\Programs\ParamCard3D`，无需管理员；也可自定义安装目录，例如装到项目根目录与源码合并），并把 `ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\`；建开始菜单/桌面快捷方式与卸载项；简体中文向导 |
 | `build_win.py` | PyInstaller 打包脚本（onedir / windowed / 图标 / 版本信息，不含 `scripts/` 的 DWG 解析依赖）→ `dist/ParamCard3D/ParamCard3D.exe` + `dist/ParamCard3D_1.0.0_win64.zip` |
 | `build_tools/make_icon.py`、`assets/` | 用 Pillow 生成 `assets/app.ico`（等轴测立方体图标）与版本资源 `assets/version_info.txt` |
 | `dist/` | 打包产物：`ParamCard3D/`（27 MB，含 `_internal/` 与 `使用说明.txt`）、`ParamCard3D_1.0.0_win64.zip`（11.6 MB，绿色版）、**`ParamCard3D_1.0.0_setup.exe`（11.1 MB，安装包，含 AI 规范包）**、`ParamCard_AI_Kit.zip`（约 307 KB，AI 规范包） |
@@ -317,7 +317,7 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 
 **启动流程（`desktop.py`）**
 0. 自动清理（每次启动，无需手动）：结束本工具遗留的 `python server.py ...` 预览服务（它们会占着 8765 并留下旧界面；只命中 cmdline 含 `server.py` 且进程工作目录内的 `server.py` 带本项目标记的 Python 进程），再在打开窗口前结束仍占用 `data\window-profile` 的 msedge/chrome 进程；清理结果写 `desktop.log`（`cleaned leftover preview server(s)` / `cleaned leftover browser process(es)`）。
-1. 数据目录（程序工作文件夹）：`--data DIR` > 环境变量 `PARAMCARD_DATA` > **打包/安装版 = 同目录 exe 的 `data\`，源码运行 `python desktop.py` = 同目录脚本的 `data\`**（本机统一为 `D://ParamCard3D//data//`）。首次运行把内置 `cards/ detail/` 样例**仅复制缺失文件**到数据目录（不覆盖已有）；`out/` 只作为导出目录，不内置也不补种（打开程序不会再生成任何文件，删空后保持为空）；之后所有编辑、导出都写这里；升级只换程序文件。每次启动把内置 `AI_Kit\ParamCard_AI_Kit.zip` 同步到 `data\AI_Kit\`（大小不同才覆盖，`data\AI_Kit` 是只读分发物不是用户数据）。`data\desktop.log` 记录启动、窗口命令、关闭与异常。
+1. 数据目录（程序工作文件夹）：`--data DIR` > 环境变量 `PARAMCARD_DATA` > **打包/安装版 = 同目录 exe 的 `data\`，源码运行 `python desktop.py` = 同目录脚本的 `data\`**（合并安装时即项目根目录下的 `data\`）。首次运行把内置 `cards/ detail/` 样例**仅复制缺失文件**到数据目录（不覆盖已有）；`out/` 只作为导出目录，不内置也不补种（打开程序不会再生成任何文件，删空后保持为空）；之后所有编辑、导出都写这里；升级只换程序文件。每次启动把内置 `AI_Kit\ParamCard_AI_Kit.zip` 同步到 `data\AI_Kit\`（大小不同才覆盖，`data\AI_Kit` 是只读分发物不是用户数据）。`data\desktop.log` 记录启动、窗口命令、关闭与异常。
 2. 单实例：命名互斥量 `Local\ParamCard3D_SingleInstance`；再次双击读 `data/instance.json`（含端口与 token）POST `/api/activate`，由运行中的实例 `EnumWindows` 找到标题匹配的 Chrome 应用窗口并 `SetForegroundWindow` 置前，第二次进程约 0.4 s 退出。若对方还在启动（尚未写 `instance.json`）或正在退出，会在 6 s 内每 0.25 s 重试；`/api/activate` 只有在真的把窗口置前时才返回 `activated: true`，重试期间对方退出则第二个进程接管互斥量正常启动，不会删除别人的 `instance.json`。
 3. 服务：`server.create_server(8765, token=随机)`；**8765 被占用时自动改用系统分配的空闲端口**（`allow_reuse_address=False`，否则 Windows 下 SO_REUSEADDR 会让两个进程同时绑 8765），页面 URL 与注入的 token 随实际端口。只监听 `127.0.0.1`。
 4. 窗口：找系统的 Edge（`Program Files (x86)/Microsoft/Edge/Application/msedge.exe` 等）或 Chrome，用 `--app=<url> --user-data-dir=<data>/window-profile` 加 `--no-first-run --disable-sync --disable-features=msEdgeOnRamp,msEdgeSyncPromo,...` 启动——无地址栏/标签页，专用 profile 与用户日常浏览器隔离，不出现同步/首次运行弹窗。**窗口生命周期不看 `msedge.exe` 启动进程**（Edge 发现同 profile 已有进程时会把 URL 交给旧进程并立刻以 0 退出，若据此停服务，窗口就会显示“127.0.0.1 拒绝连接”）：启动前先结束仍占用 `window-profile` 的残留 msedge/chrome 进程，运行中按 `EnumWindows` 里属于本 profile 的可见 `Chrome_WidgetWin` 窗口判断——窗口出现后一直保持服务，直到窗口消失才停服务退出，并再次清理该 profile 的残留进程。找不到 Edge/Chrome 才退回默认浏览器（此时服务会一直运行，直到进程被结束）。
@@ -325,14 +325,14 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 6. 导出结果区显示 **下载**（浏览器默认下载目录）与 **打开导出目录**（`POST /api/open_out` → 服务端 `os.startfile(out)` 打开资源管理器），下一行是 `$M/...` 导入命令。
 7. **AI 规范包定位入口**：窗口右上角「AI 规范包」按钮（`#btn-open-aikit`）→ `POST /api/open_ai_kit` → 服务端 `explorer.exe /select,"<data>\AI_Kit\ParamCard_AI_Kit.zip"` 在资源管理器打开并选中该压缩包；顶栏显示 `已定位：<完整路径>` 或失败原因。接口 `/api/ai_kit` 可只查询路径（不打开资源管理器）。
 
-**为什么不用内嵌 WebView2（pywebview）**：先按 pywebview 6.2.1 + 系统 WebView2 Runtime 实测过，窗口窗框正常但内容全白、`shown` 事件不触发、`evaluate_js` 报 `Main window failed to start`、DevTools 端口无响应（本机 Win11 + WebView2 159）；排查成本高且换机器结果不确定，因此弃用该依赖，改用系统 Edge 的 `--app` 应用窗口（同样无地址栏，且所有 Win10/11 都有 Edge）。以后若要再试 WebView2，可在 `desktop.py` 里加回可选分支，不影响现有链路。
+**为什么不用内嵌 WebView2（pywebview）**：先按 pywebview 6.2.1 + 系统 WebView2 Runtime 实测过，窗口窗框正常但内容全白、`shown` 事件不触发、`evaluate_js` 报 `Main window failed to start`、DevTools 端口无响应（实测环境 Win11 + WebView2 159）；排查成本高且换机器结果不确定，因此弃用该依赖，改用系统 Edge 的 `--app` 应用窗口（同样无地址栏，且所有 Win10/11 都有 Edge）。以后若要再试 WebView2，可在 `desktop.py` 里加回可选分支，不影响现有链路。
 
-**构建**：在本目录（`D://ParamCard3D`）执行 `python build_win.py`（需 `pip install pyinstaller pillow`，图标缺失时自动生成；约 20 s）会先自动跑 `pack_ai_kit.py` 再把 `ParamCard_AI_Kit.zip` 以 `AI_Kit/ParamCard_AI_Kit.zip` 打进 `_internal`，**样例从 `data/cards`、`data/detail`、`data/out` 打进包内 `cards/ detail/ out/`**，产出 `dist/ParamCard3D/`（PyInstaller onedir + windowed + 图标 + 版本信息，无 UPX）+ `dist/ParamCard3D_1.0.0_win64.zip`（含 `使用说明.txt`，绿色便携版）。包内只有 `desktop.py / server.py / core/ / web/ / cards/ / detail/ / out/ / AI_Kit/`；`scripts/` 里依赖 `aspose.cad`、`ezdxf`、`PIL` 的 DWG 解析脚本与 `backup/`、`schema/` 都不进包。已用全新数据目录验证 exe：种子复制、token 注入与未授权 403、窗口渲染、8765 被占自动换端口（13515）、第二实例置前、关窗退出并清理 `instance.json`。
+**构建**：在项目根目录执行 `python build_win.py`（需 `pip install pyinstaller pillow`，图标缺失时自动生成；约 20 s）会先自动跑 `pack_ai_kit.py` 再把 `ParamCard_AI_Kit.zip` 以 `AI_Kit/ParamCard_AI_Kit.zip` 打进 `_internal`，**样例从 `data/cards`、`data/detail`、`data/out` 打进包内 `cards/ detail/ out/`**，产出 `dist/ParamCard3D/`（PyInstaller onedir + windowed + 图标 + 版本信息，无 UPX）+ `dist/ParamCard3D_1.0.0_win64.zip`（含 `使用说明.txt`，绿色便携版）。包内只有 `desktop.py / server.py / core/ / web/ / cards/ / detail/ / out/ / AI_Kit/`；`scripts/` 里依赖 `aspose.cad`、`ezdxf`、`PIL` 的 DWG 解析脚本与 `backup/`、`schema/` 都不进包。已用全新数据目录验证 exe：种子复制、token 注入与未授权 403、窗口渲染、8765 被占自动换端口（13515）、第二实例置前、关窗退出并清理 `instance.json`。
 
 **安装包（Setup，`dist/ParamCard3D_1.0.0_setup.exe`，11.1 MB）**
 - 制作：Inno Setup 7.1.1（`winget install JRSoftware.InnoSetup.7`，装在 `%LOCALAPPDATA%\Programs\Inno Setup 7`）→ `cd installer && "%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe" ParamCard3D.iss`；脚本 `installer/ParamCard3D.iss`，向导前说明页 `installer/安装说明.txt`（UTF-8 with BOM），简体中文官方语言文件 `compiler:Languages\ChineseSimplified.isl`，`lzma2/max` 固实压缩。
-- 行为：当前用户安装（`PrivilegesRequired=lowest`，不弹 UAC），默认目录 `%LOCALAPPDATA%\Programs\ParamCard3D`（这台机器安装时选的是 `D://ParamCard3D`，与本目录源码/数据合并；升级 setup 默认沿用已记录目录）；安装 `ParamCard3D.exe`/`_internal`/`使用说明.txt`，并把 **`ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\ParamCard_AI_Kit.zip`**（程序工作文件夹，装完即可见，不用先启动）；同时建 `data\cards|detail|out`（`uninsneveruninstall`，卸载不删用户数据）；开始菜单「设备参数卡 3D 预览」「程序工作文件夹（含 AI 规范包）」「卸载 …」+ 可选桌面快捷方式；完成页可勾选「立即启动」。卸载只删安装文件（含 `data\AI_Kit\ParamCard_AI_Kit.zip`），保留用户卡片/导出。
-- 实测（本机）：双击向导安装到默认目录 → 文件齐全、`data\AI_Kit\ParamCard_AI_Kit.zip` 约 307 KB 存在、桌面与开始菜单快捷方式存在；启动后 seed 补齐 `data\cards|detail|out`；`GET /api/ai_kit`、`POST /api/open_ai_kit {"dry":true}` 返回工作文件夹 zip 路径，无 token 仍 403。
+- 行为：当前用户安装（`PrivilegesRequired=lowest`，不弹 UAC），默认目录 `%LOCALAPPDATA%\Programs\ParamCard3D`（也可自定义为项目根目录，与源码/数据合并；升级 setup 默认沿用已安装目录）；安装 `ParamCard3D.exe`/`_internal`/`使用说明.txt`，并把 **`ParamCard_AI_Kit.zip` 放到 `{app}\data\AI_Kit\ParamCard_AI_Kit.zip`**（程序工作文件夹，装完即可见，不用先启动）；同时建 `data\cards|detail|out`（`uninsneveruninstall`，卸载不删用户数据）；开始菜单「设备参数卡 3D 预览」「程序工作文件夹（含 AI 规范包）」「卸载 …」+ 可选桌面快捷方式；完成页可勾选「立即启动」。卸载只删安装文件（含 `data\AI_Kit\ParamCard_AI_Kit.zip`），保留用户卡片/导出。
+- 实测：双击向导安装到默认目录 → 文件齐全、`data\AI_Kit\ParamCard_AI_Kit.zip` 约 307 KB 存在、桌面与开始菜单快捷方式存在；启动后 seed 补齐 `data\cards|detail|out`；`GET /api/ai_kit`、`POST /api/open_ai_kit {"dry":true}` 返回工作文件夹 zip 路径，无 token 仍 403。
 - 注意：Git Bash 里调用 Setup 时 `/VERYSILENT` 这类参数会被 MSYS 当路径转换，静默安装请用 `cmd //c "dist\\ParamCard3D_1.0.0_setup.exe /VERYSILENT ..."` 或 `MSYS_NO_PATHCONV=1`；Inno 用 `AppId` 识别同一应用，重复运行 setup 会按升级/维护处理（`UsePreviousAppDir` 默认沿用旧目录）。
 
 **运行要求与提醒**
@@ -351,14 +351,15 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 - 导出侧（M1 新增）：导出前自动**回读自检**（`core/listing_check.py`，L-1xx），通过后同时写出 `<out名>_report.md` 工程报告（`core/report.py`）；界面新增**导出预检**按钮；命令行可用 `python -m core.export_pdms --dry-run [--report] [--json]` 与 `python -m core.listing_check`。
 - 验收截图（M2 新增）：界面工具条 **`验收图`** 按钮依次生成斜视 / 正视 / 侧视 / 俯视 4 张 PNG（隐藏标注、仅画布、不含界面），存到 `data\out\snapshots\<卡片分组>\`（`iso/front/side/top.png`）；`POST /api/snapshot` 校验文件名 / PNG 头 / ≤12 MB，`/api/download?file=snapshots/...` 可取回；最近一次截图随导出写进工程报告 §1.1 与 JSON 摘要 `snapshots`。视角取景改为按包围盒八角点精确适配水平+垂直视场，宽/扁模型不再裁边。
 - 坐标轴（2026-12-25 追加）：工具条新增 `坐标轴` 开关（默认开）；场景原点 E(东·红)/N(北·绿)/U(上·蓝) 三轴带 `E 东` 等标签；选中对象时在其绝对 POS 处显示同向三轴（`depthTest:false` 透视显示，贴墙不消失）；右下角独立 WebGL 画布方向球随相机同步旋转（E/N/U，不进入验收图）。颜色约定与场景坐标 `x=E, y=U, z=-N` 一致。
-- 本机自检：`python validate_card.py` → `3/3 cards valid`（BHCD-600T / YQW-3500Q / WBFRAME）；两条 `[WARN][D-160]` 是 detail-only 装饰件（`TW_PIPING` 28 个、`BL_NOZGEOM` 34 个网格）仅预览不导出。
+- 样例自检：`python validate_card.py` → `3/3 cards valid`（BHCD-600T / YQW-3500Q / WBFRAME）；两条 `[WARN][D-160]` 是 detail-only 装饰件（`TW_PIPING` 28 个、`BL_NOZGEOM` 34 个网格）仅预览不导出。
 - 规范要点：卡片 mm / detail m；名称 `[A-Z0-9_]+`；`desc/func` ASCII 且不含单引号；`desc` ≤ 90 字符；`pdms.attrs` 首词白名单 `NUMBER/USRWEIGHT/DESP/TPAR/TARE`；示意尺寸 `basis: "示意·待核"`；量规示例 `TK-001`（见规范 §6，已实测 0 ERROR 通过）。
 - 限制：detail 仍是手写/生成几何，没有参数化自动建模；其他人的 AI 若只看文字资料，尺寸多半只能到“示意”级。
 
-## 目录结构（`D://ParamCard3D//`）
+## 目录结构（项目根目录）
 
 ```
-D://ParamCard3D///n  ParamCard3D.exe, _internal\, unins000.*, 使用说明.txt   已安装程序（安装包产物，升级会替换）
+项目根目录\
+  ParamCard3D.exe, _internal\, unins000.*, 使用说明.txt   已安装程序（安装包产物，升级会替换）
   data\                     唯一工作数据（安装版与源码共用；备份/迁移拷这个）
     cards\, detail\, out\    参数卡 / 几何库 / 导出 txt
     AI_Kit\ParamCard_AI_Kit.zip   给其他电脑 AI 的规范包（界面“AI 规范包”按钮定位）
