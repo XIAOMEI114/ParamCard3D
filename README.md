@@ -10,6 +10,10 @@
 - `ParamCard3D_1.0.0_setup.exe` — Windows 安装包（推荐）
 - `ParamCard3D_1.0.0_win64.zip` — 绿色免安装版，解压后运行 `ParamCard3D.exe`
 
+## 许可证
+
+[MIT License](LICENSE) © 2026 XIAOMEI114：可自由使用、修改、商用与闭源分发，保留版权声明和许可文本即可；软件按“现状”提供，不附带担保。
+
 ## 启动
 
 | 方式 | 操作 |
@@ -370,7 +374,7 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
   installer\ParamCard3D.iss  build_tools\make_icon.py  assets\  schema\
   dist\                      打包产物（绿色版目录/zip、setup、AI Kit zip）
   backup\                    历史备份（含迁移前的源码快照）
-  README.md  AI_CARD_AUTHORING.md  AI_PROMPT.md
+  README.md  AI_CARD_AUTHORING.md  AI_PROMPT.md  LICENSE
 ```
 
 重建流程：改源码 → `python validate_card.py` → `python build_win.py` → `cd installer && "%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe" ParamCard3D.iss` → 运行 `dist\ParamCard3D_1.0.0_setup.exe` 升级（会保留 `data\`）。

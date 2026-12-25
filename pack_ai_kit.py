@@ -20,6 +20,7 @@ FILES = [
     'AI_CARD_AUTHORING.md',
     'AI_PROMPT.md',
     'README.md',
+    'LICENSE',
     'validate_card.py',
     'server.py',
     'start.bat',

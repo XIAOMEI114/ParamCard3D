@@ -67,6 +67,9 @@ AI 规范包
   每次成功导出会同时写出 <out名>_report.md 工程报告（可整份交给 AI 或人工复核）；最近一次验收图会列进报告 1.1 节。
   导出的 .txt 在 PDMS 中按界面提示的 $M/... 路径导入。
 
+许可
+  本项目采用 MIT License，详见程序目录中的 LICENSE 文件。
+
 运行要求
   Windows 10/11 64 位；系统自带或已安装 Microsoft Edge（或 Google Chrome）。
   不需要单独安装 Python，也不需要 WebView2。
@@ -126,6 +129,7 @@ def main():
         raise SystemExit('build failed: %s not found' % exe)
     with open(os.path.join(dist, '使用说明.txt'), 'w', encoding='utf-8-sig') as f:
         f.write(USAGE_TXT)
+    shutil.copyfile(os.path.join(HERE, 'LICENSE'), os.path.join(dist, 'LICENSE'))
 
     # zip for distribution
     zip_path = os.path.join(HERE, 'dist', '%s_%s_win64.zip' % (NAME, VERSION))
