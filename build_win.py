@@ -107,13 +107,17 @@ def main():
             raise SystemExit('build input missing: %s' % os.path.join(work, sub))
     cmd = [
         sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--windowed', '--noupx',
+        # keep the auto-generated .spec out of the repo root so it never overwrites the
+        # tracked portable ParamCard3D.spec (which uses SPECPATH-relative paths);
+        # input paths are absolute because PyInstaller resolves relative ones from --specpath
+        '--specpath', os.path.join(HERE, 'build'),
         '--name', NAME, '--icon', icon, '--version-file', vfile,
-        '--add-data', 'web;web',
-        '--add-data', os.path.join('data', 'cards') + ';cards',
-        '--add-data', os.path.join('data', 'detail') + ';detail',
-        '--add-data', kit_zip + ';AI_Kit',
+        '--add-data', os.path.join(HERE, 'web') + ';web',
+        '--add-data', os.path.join(HERE, 'data', 'cards') + ';cards',
+        '--add-data', os.path.join(HERE, 'data', 'detail') + ';detail',
+        '--add-data', os.path.join(HERE, kit_zip) + ';AI_Kit',
         '--exclude-module', 'tkinter', '--exclude-module', 'unittest',
-        'desktop.py',
+        os.path.join(HERE, 'desktop.py'),
     ]
     t0 = time.time()
     subprocess.check_call(cmd)
