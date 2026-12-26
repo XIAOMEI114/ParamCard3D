@@ -15,7 +15,7 @@
     "zone": "WBZONE",
     "equipment": "BOILER",
     "pos_mm": {
-      "E": 4600.0,
+      "E": -17400.0,
       "N": 0.0,
       "U": 0.0
     },

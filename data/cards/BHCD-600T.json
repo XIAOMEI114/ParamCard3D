@@ -15,7 +15,7 @@
     "zone": "WBZONE",
     "equipment": "TOWER",
     "pos_mm": {
-      "E": -5600,
+      "E": -27600.0,
       "N": 0,
       "U": 0
     },

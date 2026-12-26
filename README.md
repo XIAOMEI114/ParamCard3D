@@ -49,7 +49,7 @@
    - 工具条：斜视 / 正视 / 侧视 / 俯视；`管口`（NOZZLE 实体 + 环形标记 + 箭头）、`标注`（名称标签）、
      `定位点`（DATUM）、`粗模轮廓`（半透明橙色 = PDMS 实际会导出的粗模形状）、`坐标轴`（默认开）、`旋转`、`复位`（视角按模型包围盒精确取景，宽/扁模型的正视与俯视不再被裁边）。
    - **`坐标轴` / 方向指示**（坐标约定 x=E 东、y=U 上、z=-N 北；场景单位 m）：
-     - 场景原点 `(0,0,0)`（PDMS site 坐标原点）画三轴：**E 东 红 / N 北 绿 / U 上 蓝**（带文字标签，透视到几何之上始终可见）；
+     - 场景原点 `(0,0,0)`（PDMS site 坐标原点）画三轴：**E 东 红 / N 北 绿 / U 上 蓝**（带文字标签，透视到几何之上始终可见）；当前总图把钢框架西南角基础垫层中心（`data/cards/WBFRAME.json` 的 `pdms.pos_mm`，导出 DATUM `/PLATFORM_ORG`）定为 `(0,0,0)`（2026-12-26 按工程师要求整体平移，塔/锅炉随同西移 22 m 以保持总图相对位置）；
      - 选中任意构件 / 管口 / 定位点 / 粗模时，在该对象的**绝对 PDMS 位置**（右侧属性里的 POS / PDMS 绝对坐标）再画一组同向三轴，把数字 POS 映射到模型上的实际位置；
      - 画面右下角（图例上方）常驻**方向球**：独立小画布随相机旋转实时显示 E/N/U 朝向，不随“坐标轴”开关隐藏，也不会被截进验收图；
      - 取消勾选 `坐标轴` 可同时隐藏原点三轴与选中点三轴（只保留方向球）。
@@ -150,6 +150,7 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 ## 卡片要点（equipment-card/v1）
 
 - `pdms`: `site/zone/equipment/tag/func/pos_mm{E,N,U}/attrs/extra_attrs`；`pos_mm` 为设备在 PDMS 世界坐标（mm）。
+- **总图原点约定（2026-12-26）**：`WBFRAME` 西南角（局部 x=0,z=0）基础垫层中心 = `E 0, N 0, U 0`（即 `PLATFORM_ORG`，垫层底面/EL 0.000）；三张卡整体平移 `E -22000 mm` 保持相对布置不变：`WBFRAME` E 0、`BHCD-600T` E -27600、`YQW-3500Q` E -17400（N/U 均 0）。
 - `parts[]`: `{id, desc, lod, coarse_group}`；`lod` 是卡片默认/预览配置，导出时可被右下角按钮整体覆盖：
   - `coarse` → PDMS 中按 `coarse_group` 合并为 1 个粗模图元（见 `lod.coarse_groups`，`shape: box|cylinder`，
     可配 `size_mm` / `pos_mm` / `axis` / `diameter_mm` / `heig_mm`）；预览仍显示精细几何。
@@ -311,7 +312,7 @@ PDMS 侧导入：`CE /WBPLANT` → `DELETE SITE`（如旧站点存在）→ 粘�
 | EL+15.850 | F-1401 | 3.81, -3.63 | 小型卧式过滤器 D620×总长 1090（筒体 750 + 封头 170×2） | 16.731 | 5 |
 | EL+15.850 | T-1601B / T-1601A | 7.32 / 10.02, -3.50 | 箱式机组 2590×4540×H2200（平面外框量取） | 16.731 | 各 2 |
 
-- 合计 25 个部件 / 141 图元（48 BOX + 33 CYLINDER + 60 CONE）；WBFRAME 67 部件 / 1206 图元；单独导出 `out/WBFRAME_WithEquipment.txt` = 11269 行：387 SCTN + 222 PANEL + 40 FRMW + 25 EQUIPMENT + 25 SUBEQUIPMENT，无重名；三卡 card/coarse/fine = 1100 / 849 / 1238 个元素，无重名。
+- 合计 25 个部件 / 141 图元（48 BOX + 33 CYLINDER + 60 CONE）；WBFRAME 67 部件 / 1206 图元；单独导出 `out/WBFRAME_WithEquipment.txt` = 11269 行：387 SCTN + 222 PANEL + 40 FRMW + 25 EQUIPMENT + 25 SUBEQUIPMENT，无重名；三卡 card/coarse/fine = 2210 / 1959 / 2348 个元素，无重名。
 - 预览材质：`eqshell`（筒体/箱体）/ `eqhead`（封头）/ `eqskirt`（裙座、耳座、支墩、鞍座、底座）/ `pumpcase`（泵壳）/ `motor`（电机）。
 - 简化：不建管口、法兰、人孔、接管、液位计、梯子平台、保温、风机等细部；高度/裙座/封头为示意；V-1202 抬高与裙座加高是为了避开下方泵（图上设备与泵投影重叠处）；T-1601A/B 按平面外框建成同尺寸箱体（图上未表达内部构造与高度）。
 
